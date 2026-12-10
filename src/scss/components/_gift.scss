@@ -1,0 +1,484 @@
+@use "helpers" as *;
+
+// Gift certificates page
+.gift {
+  &__eyebrow {
+    margin-bottom: rem(12);
+    font-size: rem(14);
+    font-weight: 500;
+    letter-spacing: rem(3);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(24);
+    margin-bottom: rem(48);
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: rem(16);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    padding: rem(28);
+    border: 1px solid var(--color-border);
+    border-radius: rem(8);
+    background-color: var(--color-bg);
+
+    @include mobile {
+      padding: rem(20);
+    }
+
+    &--featured {
+      border: 2px solid var(--color-accent);
+      box-shadow: 0 rem(8) rem(24) rgba(22, 125, 154, 0.12);
+    }
+
+    &--wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__tag {
+    margin-bottom: rem(8);
+    font-size: rem(13);
+    font-weight: 600;
+    letter-spacing: rem(2);
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+  }
+
+  &__name {
+    margin-bottom: rem(8);
+  }
+
+  &__price {
+    margin-bottom: rem(12);
+    font-size: rem(36);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-accent);
+
+    span {
+      font-size: rem(15);
+      font-weight: 400;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__desc {
+    margin-bottom: rem(20);
+    color: var(--color-text-muted);
+  }
+
+  &__buy {
+    margin-top: auto;
+    min-height: rem(45);
+  }
+
+  &__steps {
+    max-width: none;
+    margin-bottom: rem(48);
+    padding-left: rem(22);
+    list-style: decimal;
+
+    li {
+      margin-bottom: rem(12);
+      padding-left: rem(6);
+    }
+  }
+
+  &__terms {
+    padding-left: rem(18);
+    list-style: disc;
+
+    li {
+      margin-bottom: rem(8);
+    }
+  }
+}
+
+// Gift certificate purchase confirmation (Stripe success page)
+.confirm {
+  max-width: rem(720);
+  margin: 0 auto;
+  padding: rem(40) rem(40) rem(32);
+  border: 1px solid var(--color-border);
+  border-radius: rem(12);
+  text-align: center;
+
+  @include mobile {
+    padding: rem(28) rem(18) rem(24);
+  }
+
+  &__check {
+    display: block;
+    margin: 0 auto rem(16);
+    color: var(--color-accent);
+  }
+
+  &__title {
+    margin-bottom: rem(8);
+  }
+
+  &__sub {
+    margin-bottom: rem(28);
+    padding-bottom: rem(28);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  &__heading {
+    margin-bottom: rem(16);
+    font-size: rem(22);
+    font-weight: 600;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: rem(12);
+    margin-bottom: rem(28);
+    text-align: left;
+  }
+
+  &__item {
+    display: flex;
+    gap: rem(14);
+    align-items: flex-start;
+    padding: rem(16) rem(18);
+    border: 1px solid var(--color-border);
+    border-radius: rem(8);
+
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: rem(2);
+    color: var(--color-accent);
+  }
+
+  &__item-title {
+    margin-bottom: rem(4);
+    font-size: rem(17);
+    font-weight: 600;
+  }
+
+  &__cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: rem(16);
+  }
+
+  &__help {
+    margin: 0;
+    font-size: rem(14);
+    color: var(--color-text-muted);
+  }
+}
+
+// Gift certificates hero card
+.gift-hero {
+  margin-bottom: rem(48);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: rem(12);
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: rem(320);
+    object-fit: cover;
+    object-position: center 35%;
+
+    @include mobile {
+      height: rem(200);
+    }
+  }
+
+  &__body {
+    padding: rem(24) rem(32) rem(28);
+
+    @include mobile {
+      padding: rem(20) rem(18) rem(24);
+    }
+  }
+
+  &__title {
+    margin-bottom: rem(16);
+  }
+
+  &__text {
+    margin-bottom: rem(20);
+  }
+
+  &__from {
+    margin-bottom: rem(16);
+    font-size: rem(22);
+    font-weight: 600;
+  }
+
+  &__cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: rem(16);
+  }
+
+  &__perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(6) rem(20);
+    margin-bottom: rem(20);
+    padding-bottom: rem(20);
+    border-bottom: 1px solid var(--color-border);
+    font-size: rem(14);
+    color: var(--color-accent-dark);
+
+    li::before {
+      content: "\2713\00a0";
+      font-weight: 600;
+    }
+  }
+
+  &__mission {
+    display: flex;
+    gap: rem(8);
+    align-items: flex-start;
+    margin: 0;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: rem(4);
+      color: var(--color-accent);
+    }
+  }
+}
+
+.gift__anchor {
+  scroll-margin-top: rem(24);
+}
+
+.gift__faq {
+  margin-bottom: rem(48);
+
+  .faq__content p {
+    margin-bottom: rem(16);
+  }
+}
+
+// Sample gift certificate
+.cert {
+  margin: 0 0 rem(48);
+  padding: rem(14) 0;
+  border-top: rem(14) solid var(--color-accent);
+  border-bottom: rem(14) solid var(--color-accent);
+  background-color: #f6fafb;
+
+  &__frame {
+    position: relative;
+    margin: 0 rem(14);
+    padding: rem(28) rem(32) rem(24);
+    overflow: hidden;
+    border: 1px solid rgba(22, 125, 154, 0.45);
+    text-align: center;
+
+    @include mobile {
+      padding: rem(22) rem(16) rem(20);
+    }
+  }
+
+  &__stamp {
+    position: absolute;
+    top: rem(26);
+    right: rem(-44);
+    width: rem(180);
+    padding: rem(4) 0;
+    transform: rotate(35deg);
+    background-color: var(--color-accent);
+    font-size: rem(12);
+    font-weight: 600;
+    letter-spacing: rem(3);
+    text-transform: uppercase;
+    color: #fff;
+
+    @include mobile {
+      top: rem(18);
+      right: rem(-56);
+    }
+  }
+
+  &__logo {
+    display: block;
+    width: rem(110);
+    height: auto;
+    margin: 0 auto rem(18);
+    // The logo file is white; show it dark on the light certificate, as the site header does
+    filter: brightness(0);
+  }
+
+  &__eyebrow {
+    margin-bottom: rem(6);
+    font-size: rem(13);
+    letter-spacing: rem(4);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  &__title {
+    margin-bottom: rem(10);
+    font-size: rem(48);
+    font-weight: 700;
+    line-height: 1.1;
+
+    @include mobile {
+      font-size: rem(34);
+    }
+  }
+
+  &__product {
+    margin-bottom: rem(18);
+    font-size: rem(20);
+    font-weight: 700;
+    letter-spacing: rem(1);
+    text-transform: uppercase;
+    color: var(--color-accent);
+
+    @include mobile {
+      font-size: rem(16);
+    }
+  }
+
+  &__label {
+    margin-bottom: rem(2);
+    color: var(--color-text-muted);
+  }
+
+  &__name {
+    margin-bottom: rem(10);
+    font-size: rem(30);
+    font-style: italic;
+    line-height: 1.2;
+
+    @include mobile {
+      font-size: rem(24);
+    }
+  }
+
+  &__message {
+    max-width: rem(460);
+    margin: 0 auto rem(6);
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  &__from {
+    margin-bottom: rem(14);
+    font-size: rem(14);
+    color: var(--color-text-muted);
+  }
+
+  &__wave {
+    display: block;
+    width: 90%;
+    height: rem(18);
+    margin: 0 auto rem(18);
+    color: rgba(22, 125, 154, 0.3);
+  }
+
+  &__details {
+    display: flex;
+    justify-content: space-between;
+    gap: rem(16);
+    margin: 0;
+
+    div {
+      flex: 1;
+    }
+
+    div:first-child {
+      text-align: left;
+    }
+
+    div:last-child {
+      text-align: right;
+    }
+
+    dt {
+      font-size: rem(12);
+      letter-spacing: rem(1);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      gap: rem(10);
+
+      div,
+      div:first-child,
+      div:last-child {
+        text-align: center;
+      }
+    }
+  }
+
+  &__caption {
+    padding: rem(14) rem(14) 0;
+    font-size: rem(13);
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+}
+
+// Why Sail With SMSC
+.why {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: rem(20);
+  margin-bottom: rem(20);
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(14);
+  }
+
+  &__item {
+    padding: rem(22) rem(24);
+    border: 1px solid var(--color-border);
+    border-radius: rem(8);
+
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__icon {
+    display: block;
+    margin-bottom: rem(12);
+    color: var(--color-accent);
+  }
+
+  &__title {
+    margin-bottom: rem(6);
+    font-size: rem(18);
+    font-weight: 600;
+  }
+}

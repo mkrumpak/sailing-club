@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+@@include('html/head.html', {
+'title': 'Thank You for Your Gift Certificate Purchase | SMSC',
+'description': "Your SMSC gift certificate purchase is confirmed. Your numbered certificate will arrive by email within 24 hours.",
+'canonical-page': 'gift-certificate-confirmation.html',
+})
+
+<body class="sub-body">
+	<div class="wrapper">
+		@@include('html/header.html')
+		<main class="page">
+			<section class="hero">
+				<div class="container hero__inner">
+					<div class="confirm">
+						<svg class="confirm__check" width="56" height="56" viewBox="0 0 24 24" fill="none"
+							aria-hidden="true">
+							<circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.12" />
+							<path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" stroke-width="2"
+								stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+						<h1 class="confirm__title h1">Thank You for Your Purchase!</h1>
+						<p class="confirm__sub">Your payment has been successfully received.</p>
+
+						<h2 class="confirm__heading">What Happens Next?</h2>
+						<ul class="confirm__list">
+							<li class="confirm__item">
+								<svg class="confirm__icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+									aria-hidden="true">
+									<rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor"
+										stroke-width="1.6" />
+									<path d="M3.5 6.5l8.5 6.5 8.5-6.5" stroke="currentColor" stroke-width="1.6"
+										stroke-linejoin="round" />
+								</svg>
+								<div>
+									<h3 class="confirm__item-title">Check your inbox</h3>
+									<p>Your payment receipt will be sent to your email address.</p>
+								</div>
+							</li>
+							<li class="confirm__item">
+								<svg class="confirm__icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+									aria-hidden="true">
+									<rect x="3" y="9" width="18" height="12" rx="1.5" stroke="currentColor"
+										stroke-width="1.6" />
+									<path d="M2 9h20M12 9v12M12 9c-1.5-3.5-6-4.5-6-2s3.5 2 6 2c2.5 0 6 .5 6-2s-4.5-1.5-6 2"
+										stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+								</svg>
+								<div>
+									<h3 class="confirm__item-title">Your personalized gift certificate</h3>
+									<p>Your gift certificate number will be the receipt number on your Stripe email
+										receipt. We'll prepare and email your certificate within 24 hours.</p>
+								</div>
+							</li>
+							<li class="confirm__item">
+								<svg class="confirm__icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+									aria-hidden="true">
+									<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"
+										stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+								</svg>
+								<div>
+									<h3 class="confirm__item-title">Thank you for supporting our mission</h3>
+									<p>Your purchase helps support community sailing programs in Saint Martin.</p>
+								</div>
+							</li>
+						</ul>
+
+						<a href="./training.html" class="btn btn__primary confirm__cta">Explore Our Sailing Programs</a>
+						<p class="confirm__help">
+							Need assistance? Contact
+							<a href="mailto:info@sxmsailingclub.com?subject=Gift%20certificate%20purchase"
+								class="link link-hover">info@sxmsailingclub.com</a>
+						</p>
+					</div>
+				</div>
+			</section>
+		</main>
+		@@include('html/footer.html')
+	</div>
+
+	<script>
+		// Record the completed purchase in Google Analytics (for Google Ads conversion tracking).
+		if (typeof gtag === 'function') {
+			gtag('event', 'gift_certificate_purchase', {
+				checkout_session: new URLSearchParams(window.location.search).get('session_id') || ''
+			});
+		}
+	</script>
+</body>
+
+</html>
