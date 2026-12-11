@@ -47,12 +47,34 @@
 					<h2 class="h2">How to Give</h2>
 					<div class="hero__text">
 						<p>
-							Reach out to us and we'll walk you through how to make a gift — whether that's a one-time donation or ongoing support.</p>
+							Reach out to us and we'll walk you through how to make a gift — whether that's a one-time 
+                            donation or ongoing support.  You can also support our non-profit and make a donation by clicking on the Donate button.</p>
 					</div>
+
+                    <div class="gift__grid">
+                        <article class="gift__card">
+                        <!-- <article class="gift__card gift__card--wide"> -->
+                            <p class="gift__tag">Support a non-profit</p>
+                            <h3 class="gift__name">Donation to SMSC</h3>
+                            <p class="gift__desc">Any amount from $50 to support sailing programs offered by SMSC.</p>
+                            <div class="gift__buy">
+                                <script async
+                                src="https://js.stripe.com/v3/buy-button.js">
+                                </script>
+
+                                <stripe-buy-button
+                                buy-button-id="buy_btn_1Ul9RkKIrqcWXemYq2DBjS4n"
+                                publishable-key="pk_live_51UgUO9KIrqcWXemYyreseghga36VYSJPy7tlfxKq0TMRGEv61i8uAFHnsSBL0OcEhpkj6Dx1721ST1fowLNg3oRW00EvPpnHjz"
+                                >
+                                </stripe-buy-button>
+
+                            </div>
+                        </article>
+                    </div>                    
 
 					<div class="hero__text">
 						<p>
-							Saint Martin Sailing Club <br>
+							<b>Saint Martin Sailing Club</b> <br>
 							Chez Dom & Iles <br>
 							3 rue Caraibes, Hope Estate <br>
 							97150 Saint Martin <br>
